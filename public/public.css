@@ -149,3 +149,18 @@ footer { padding: 16px 8px 28px; color: var(--muted); text-align: center; font-s
   .strip small, .section-heading { font-size: 14px; }
 }
 .injured .position.out { background: #f1f3f7; color: var(--muted); font-size: 11px; }
+
+.venue-line { margin: 6px 0 0; }
+.venue-link { display: inline-flex; align-items: baseline; gap: 4px; max-width: 100%; padding: 2px 0; border: 0; background: none; color: #f3f6fb; font: inherit; font-size: 13px; font-weight: 600; line-height: 1.35; text-align: left; cursor: pointer; }
+.venue-address { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.venue-link:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 4px; }
+.map-chooser { width: min(380px, calc(100vw - 28px)); max-width: none; margin: auto; padding: 0; border: 1px solid #f5c40055; border-radius: 18px; background: var(--navy); color: #fff; box-shadow: 0 18px 48px #0008; }
+.map-chooser::backdrop { background: rgba(7, 22, 47, 0.66); }
+.map-sheet { padding: 18px 16px calc(16px + env(safe-area-inset-bottom, 0px)); }
+.map-eyebrow { margin: 0; color: var(--gold); font-size: 11px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+.map-chooser h2 { margin: 2px 0 6px; color: #fff; font-size: 22px; }
+.map-place { margin: 0 0 14px; color: #d6dfed; font-size: 14px; font-weight: 600; line-height: 1.4; }
+.map-option { display: flex; justify-content: space-between; align-items: center; min-height: 50px; margin-top: 8px; padding: 0 16px; border-radius: 12px; background: var(--gold); color: var(--navy-deep); font-size: 16px; font-weight: 800; text-decoration: none; }
+.map-option + .map-option { background: #fff; }
+.map-cancel { display: block; width: 100%; min-height: 46px; margin-top: 10px; border: 1px solid #ffffff33; border-radius: 12px; background: transparent; color: #d6dfed; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
+@media (max-width: 520px) { .map-chooser { margin: auto auto 0; width: 100vw; border-radius: 18px 18px 0 0; border-bottom: 0; } }

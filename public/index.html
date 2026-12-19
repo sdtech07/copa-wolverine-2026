@@ -21,6 +21,7 @@
       <div>
         <p class="eyebrow">Belen Jesuit · Miami</p>
         <h1>Copa Wolverine <span>2026</span></h1>
+        <p class="venue-line"><button type="button" class="venue-link" id="venue-trigger" aria-haspopup="dialog" aria-controls="map-chooser"><span class="venue-pin" aria-hidden="true">📍</span> <span>OTP Soccer · <span class="venue-address">9950 SW 104th St, Miami, FL 33176</span></span></button></p>
       </div>
     </div>
   </header>
@@ -35,5 +36,15 @@
   </nav>
   <main><noscript>Enable JavaScript to view the tournament.</noscript></main>
   <footer>Read-only public view · Copa Wolverine 2026</footer>
+  <dialog id="map-chooser" class="map-chooser" aria-labelledby="map-chooser-title">
+    <div class="map-sheet">
+      <p class="map-eyebrow">Directions</p>
+      <h2 id="map-chooser-title">Open in Maps</h2>
+      <p class="map-place">OTP Soccer<br>9950 SW 104th St, Miami, FL 33176</p>
+      <a class="map-option" href="https://maps.apple.com/?q=OTP+Soccer+9950+SW+104th+St,+Miami,+FL+33176" target="_blank" rel="noopener noreferrer">Apple Maps <span aria-hidden="true">›</span></a>
+      <a class="map-option" href="https://www.google.com/maps/search/?api=1&amp;query=OTP+Soccer+9950+SW+104th+St,+Miami,+FL+33176" target="_blank" rel="noopener noreferrer">Google Maps <span aria-hidden="true">›</span></a>
+      <button type="button" class="map-cancel" id="map-cancel">Cancel</button>
+    </div>
+  </dialog>
 </body>
 </html>

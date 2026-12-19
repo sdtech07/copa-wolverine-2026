@@ -111,7 +111,7 @@ function knockout(game, playoffs) {
 function schedule({ scores, games, playoffs, progress }) {
   const blocks = ROUNDS.map(round => {
     const block = el("article", "panel", strip(round.label, round.time));
-    if (round.title) block.append(note(round.title));
+    if (round.title) block.append(note(round.id === "checkin" ? round.title.replace(/warm-up/, "warm-up, morning prayer") : round.title));
     if (round.matches) {
       for (const match of GROUP_MATCHES.filter(m => round.matches.includes(m.id))) {
         block.append(fixture(match.field, teamLabel(match.homeId), teamLabel(match.awayId), scores[match.id]));
@@ -188,3 +188,17 @@ window.addEventListener("pageshow", render);
 render();
 published = await publishedSnapshot();
 render();
+
+const mapChooser = document.getElementById("map-chooser");
+const venueTrigger = document.getElementById("venue-trigger");
+if (mapChooser && venueTrigger) {
+  const closeChooser = () => { if (mapChooser.open) mapChooser.close(); };
+  venueTrigger.addEventListener("click", () => {
+    if (typeof mapChooser.showModal === "function") mapChooser.showModal();
+    else mapChooser.setAttribute("open", "");
+  });
+  document.getElementById("map-cancel").addEventListener("click", closeChooser);
+  mapChooser.addEventListener("click", event => { if (event.target === mapChooser) closeChooser(); });
+  mapChooser.querySelectorAll(".map-option").forEach(link => link.addEventListener("click", closeChooser));
+  mapChooser.addEventListener("keydown", event => { if (event.key === "Escape") closeChooser(); });
+}

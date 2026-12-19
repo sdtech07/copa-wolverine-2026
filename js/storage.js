@@ -11,6 +11,18 @@ function mergePlayoff(saved) {
   };
 }
 
+function mergeSeedPlayers(savedPlayers, seedPlayers) {
+  if (!Array.isArray(savedPlayers) || !savedPlayers.length) return seedPlayers;
+  const ids = new Set(savedPlayers.map((player) => player?.id));
+  const names = new Set(
+    savedPlayers.map((player) => String(player?.name || "").trim().toLowerCase()).filter(Boolean),
+  );
+  const missing = seedPlayers
+    .filter((seed) => !ids.has(seed.id) && !names.has(seed.name.trim().toLowerCase()))
+    .map((seed) => ({ ...seed, note: seed.note || "", checkedIn: false, walkUp: false }));
+  return missing.length ? [...savedPlayers, ...missing] : savedPlayers;
+}
+
 export function loadState() {
   const defaults = createDefaultState();
   try {
@@ -19,9 +31,8 @@ export function loadState() {
     const saved = JSON.parse(raw);
     if (!isObject(saved) || saved.version !== STORAGE_VERSION) return defaults;
 
-    const players = Array.isArray(saved.players) && saved.players.length
-      ? saved.players
-      : defaults.players;
+    const players = mergeSeedPlayers(saved.players, defaults.players);
+
     const attendees = Array.isArray(saved.attendees) && saved.attendees.length
       ? saved.attendees
       : defaults.attendees;

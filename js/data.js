@@ -25,6 +25,7 @@ export const SEED_PLAYERS = [
   { id: "t1-andres-de-la-ossa", name: "Andres De La Ossa", year: "03", position: "M", teamId: 1 },
   { id: "t1-andres-marmol", name: "Andres Marmol", year: "08", position: "M", teamId: 1 },
   { id: "t1-victor-leon", name: "Victor Leon", year: "02", position: "A", teamId: 1 },
+  { id: "t1-emilio-saiz", name: "Emilio Saiz", year: "02", position: "D", teamId: 1 },
 
   { id: "t2-daniel-mion", name: "Daniel Mion", year: "11", position: "GK", teamId: 2 },
   { id: "t2-gabriel-mion", name: "Gabriel Mion", year: "11", position: "D", teamId: 2 },

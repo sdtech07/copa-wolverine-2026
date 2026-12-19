@@ -160,7 +160,7 @@ function format() {
       note("A win earns 3 points, a draw 1 point and a loss 0 points. Teams are ranked by points per game (PPG)."),
       note(rules)),
     el("article", "panel", strip("Playoffs", "Top 4"),
-      note("Semifinal 1 pairs #1 vs #4. Semifinal 2 pairs #2 vs #3. The winners meet in the final. A penalty shootout decides any playoff draw.")),
+      note("Semifinal 1 pairs #1 vs #4. Semifinal 2 pairs #2 vs #3. The winners meet in the final. For semi-final and final, if the game is tied, then a 7-minute golden goal, then penalties.")),
   ];
 }
 

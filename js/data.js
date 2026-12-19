@@ -69,14 +69,14 @@ export const SEED_ATTENDEES = [
 ];
 
 export const GROUP_MATCHES = [
-  { id: "r1-f1", round: 1, field: 1, homeId: 1, awayId: 2, time: "10:00–10:22 AM" },
-  { id: "r1-f2", round: 1, field: 2, homeId: 3, awayId: 4, time: "10:00–10:22 AM" },
-  { id: "r2-f1", round: 2, field: 1, homeId: 1, awayId: 3, time: "10:29–10:51 AM" },
-  { id: "r2-f2", round: 2, field: 2, homeId: 4, awayId: 5, time: "10:29–10:51 AM" },
-  { id: "r3-f1", round: 3, field: 1, homeId: 1, awayId: 5, time: "10:58–11:20 AM" },
-  { id: "r3-f2", round: 3, field: 2, homeId: 2, awayId: 3, time: "10:58–11:20 AM" },
-  { id: "r4-f1", round: 4, field: 1, homeId: 2, awayId: 4, time: "11:27–11:49 AM" },
-  { id: "r4-f2", round: 4, field: 2, homeId: 3, awayId: 5, time: "11:27–11:49 AM" },
+  { id: "r1-f1", round: 1, field: 1, homeId: 1, awayId: 2, time: "10:00–10:20 AM" },
+  { id: "r1-f2", round: 1, field: 2, homeId: 3, awayId: 4, time: "10:00–10:20 AM" },
+  { id: "r2-f1", round: 2, field: 1, homeId: 1, awayId: 3, time: "10:27–10:47 AM" },
+  { id: "r2-f2", round: 2, field: 2, homeId: 4, awayId: 5, time: "10:27–10:47 AM" },
+  { id: "r3-f1", round: 3, field: 1, homeId: 1, awayId: 5, time: "10:54–11:14 AM" },
+  { id: "r3-f2", round: 3, field: 2, homeId: 2, awayId: 3, time: "10:54–11:14 AM" },
+  { id: "r4-f1", round: 4, field: 1, homeId: 2, awayId: 4, time: "11:21–11:41 AM" },
+  { id: "r4-f2", round: 4, field: 2, homeId: 3, awayId: 5, time: "11:21–11:41 AM" },
 ];
 
 export const ROUNDS = [
@@ -88,16 +88,16 @@ export const ROUNDS = [
     start: "09:30",
     end: "10:00",
   },
-  { id: "r1", label: "Round 1", time: "10:00–10:22 AM", resting: 5, start: "10:00", end: "10:22", matches: ["r1-f1", "r1-f2"] },
-  { id: "r2", label: "Round 2", time: "10:29–10:51 AM", resting: 2, start: "10:29", end: "10:51", matches: ["r2-f1", "r2-f2"] },
-  { id: "r3", label: "Round 3", time: "10:58–11:20 AM", resting: 4, start: "10:58", end: "11:20", matches: ["r3-f1", "r3-f2"] },
-  { id: "r4", label: "Round 4", time: "11:27–11:49 AM", resting: 1, start: "11:27", end: "11:49", matches: ["r4-f1", "r4-f2"] },
-  { id: "sf", label: "Semifinals", time: "11:56 AM–12:18 PM", start: "11:56", end: "12:18" },
-  { id: "final", label: "Final", time: "12:28–12:50 PM", start: "12:28", end: "12:50" },
+  { id: "r1", label: "Round 1", time: "10:00–10:20 AM", resting: 5, start: "10:00", end: "10:20", matches: ["r1-f1", "r1-f2"] },
+  { id: "r2", label: "Round 2", time: "10:27–10:47 AM", resting: 2, start: "10:27", end: "10:47", matches: ["r2-f1", "r2-f2"] },
+  { id: "r3", label: "Round 3", time: "10:54–11:14 AM", resting: 4, start: "10:54", end: "11:14", matches: ["r3-f1", "r3-f2"] },
+  { id: "r4", label: "Round 4", time: "11:21–11:41 AM", resting: 1, start: "11:21", end: "11:41", matches: ["r4-f1", "r4-f2"] },
+  { id: "sf", label: "Semifinals", time: "11:48 AM–12:08 PM", start: "11:48", end: "12:08" },
+  { id: "final", label: "Final", time: "12:18–12:38 PM", start: "12:18", end: "12:38" },
 ];
 
 export const TIMER_PRESETS = [
-  { id: "game", label: "22:00 Game", seconds: 22 * 60 },
+  { id: "game", label: "20:00 Game", seconds: 20 * 60 },
   { id: "rest", label: "7:00 Rest", seconds: 7 * 60 },
   { id: "final-rest", label: "10:00 Final rest", seconds: 10 * 60 },
 ];
@@ -140,8 +140,8 @@ export function createDefaultState() {
     },
     timer: {
       presetId: "game",
-      durationSec: 22 * 60,
-      remainingMs: 22 * 60 * 1000,
+      durationSec: 20 * 60,
+      remainingMs: 20 * 60 * 1000,
       running: false,
       endsAt: null,
       expired: false,

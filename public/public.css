@@ -148,3 +148,4 @@ footer { padding: 16px 8px 28px; color: var(--muted); text-align: center; font-s
   .strip { font-size: 17px; }
   .strip small, .section-heading { font-size: 14px; }
 }
+.injured .position.out { background: #f1f3f7; color: var(--muted); font-size: 11px; }

@@ -75,6 +75,15 @@ function teams() {
       ...players.map(player => el("div", "player",
         el("span", "position", player.position), player.name, el("b", "", "'" + player.year))));
   });
+  const injured = [
+    { name: "Sebastian Duque", year: "11" },
+    { name: "Franco Abaroa Alarcon", year: "11" },
+    { name: "Emilio Saiz", year: "02" },
+    { name: "Gabriel Loret de Mola", year: "" },
+  ];
+  cards.push(el("article", "panel injured", strip("Injured Viejos 🤕", `${injured.length} not playing`),
+    ...injured.map(person => el("div", "player",
+      el("span", "position out", "NP"), person.name, el("b", "", person.year ? "'" + person.year : "")))));
   return [heading("Teams", `${TEAMS.length} teams · ${SEED_PLAYERS.length} players`), el("div", "grid", ...cards)];
 }
 

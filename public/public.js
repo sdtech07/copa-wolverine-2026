@@ -79,7 +79,7 @@ function teams() {
     { name: "Sebastian Duque", year: "11" },
     { name: "Franco Abaroa Alarcon", year: "11" },
     { name: "Emilio Saiz", year: "02" },
-    { name: "Gabriel Loret de Mola", year: "" },
+    { name: "Gabriel Loret de Mola", year: "11" },
   ];
   cards.push(el("article", "panel injured", strip("Injured Viejos 🤕", `${injured.length} not playing`),
     ...injured.map(person => el("div", "player",

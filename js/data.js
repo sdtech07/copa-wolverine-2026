@@ -36,7 +36,7 @@ export const SEED_PLAYERS = [
   { id: "t2-salvador-sanchis", name: "Salvador Sanchis", year: "11", position: "A", teamId: 2 },
 
   { id: "t3-otto-boudet", name: "Otto Boudet", year: "15", position: "D", teamId: 3 },
-  { id: "t3-dorian-acosta", name: "Dorian Acosta", year: "16", position: "D", teamId: 3 },
+  { id: "t3-dorian-acosta", name: "Dorian Acosta", year: "16", position: "D", teamId: 4 },
   { id: "t3-niko-arenas", name: "Niko Arenas", year: "12", position: "M", teamId: 3 },
   { id: "t3-juan-pablo-cobian", name: "Juan Pablo Cobian", year: "12", position: "M", teamId: 3 },
   { id: "t3-augusto-naccarato", name: "Augusto Naccarato", year: "12", position: "M", teamId: 3 },
@@ -46,7 +46,7 @@ export const SEED_PLAYERS = [
   { id: "t4-alejandro-echeverria", name: "Alejandro Echeverria", year: "20", position: "D", teamId: 4 },
   { id: "t4-manuel-rincon", name: "Manuel Rincon", year: "21", position: "D", teamId: 4 },
   { id: "t4-alejandro-llorente", name: "Alejandro Llorente", year: "21", position: "D", teamId: 4 },
-  { id: "t4-jose-maguina", name: "Jose Maguina", year: "15", position: "M", teamId: 4 },
+  { id: "t4-jose-maguina", name: "Jose Maguina", year: "15", position: "M", teamId: 3 },
   { id: "t4-maximiliano-llorente", name: "Maximiliano Llorente", year: "18", position: "M", teamId: 4 },
   { id: "t4-mauricio-mejia", name: "Mauricio Mejia", year: "23", position: "A", teamId: 4 },
   { id: "t4-alejandro-vigil", name: "Alejandro Vigil", year: "23", position: "A", teamId: 4 },

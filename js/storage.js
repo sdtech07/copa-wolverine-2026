@@ -23,6 +23,43 @@ function mergeSeedPlayers(savedPlayers, seedPlayers) {
   return missing.length ? [...savedPlayers, ...missing] : savedPlayers;
 }
 
+const SWAP_MIGRATION_KEY = "cw_mig_swap_maguina_dorian";
+
+// One-time: swap Dorian Acosta (was Team 3) and Jose Maguina (was Team 4).
+// Only moves a player if they are still on their original team, so manual moves are respected.
+// Touches only teamId; checkedIn and every other field stay as saved.
+function applyTeamSwapMigration(players) {
+  try {
+    if (localStorage.getItem(SWAP_MIGRATION_KEY)) return players;
+    localStorage.setItem(SWAP_MIGRATION_KEY, "1");
+  } catch {
+    return players;
+  }
+  if (!Array.isArray(players)) return players;
+  const isPlayer = (player, id, name) =>
+    player?.id === id || String(player?.name || "").trim().toLowerCase() === name;
+  const next = players.map((player) => {
+    if (isPlayer(player, "t3-dorian-acosta", "dorian acosta") && Number(player.teamId) === 3) {
+      return { ...player, teamId: 4 };
+    }
+    if (isPlayer(player, "t4-jose-maguina", "jose maguina") && Number(player.teamId) === 4) {
+      return { ...player, teamId: 3 };
+    }
+    return player;
+  });
+  // Persist immediately so the one-time marker and the saved teams never disagree.
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    const saved = raw ? JSON.parse(raw) : null;
+    if (isObject(saved)) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...saved, players: next }));
+    }
+  } catch {
+    // Keep the in-memory swap even if saving fails.
+  }
+  return next;
+}
+
 export function loadState() {
   const defaults = createDefaultState();
   try {
@@ -31,7 +68,7 @@ export function loadState() {
     const saved = JSON.parse(raw);
     if (!isObject(saved) || saved.version !== STORAGE_VERSION) return defaults;
 
-    const players = mergeSeedPlayers(saved.players, defaults.players);
+    const players = applyTeamSwapMigration(mergeSeedPlayers(saved.players, defaults.players));
 
     const attendees = Array.isArray(saved.attendees) && saved.attendees.length
       ? saved.attendees

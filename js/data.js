@@ -79,31 +79,31 @@ export const SEED_ATTENDEES = [
 ];
 
 export const GROUP_MATCHES = [
-  { id: "r1-f1", round: 1, field: 1, homeId: 1, awayId: 2, time: "10:00–10:20 AM" },
-  { id: "r1-f2", round: 1, field: 2, homeId: 3, awayId: 4, time: "10:00–10:20 AM" },
-  { id: "r1-f3", round: 1, field: 3, homeId: 5, awayId: 6, time: "10:00–10:20 AM" },
-  { id: "r2-f1", round: 2, field: 1, homeId: 1, awayId: 3, time: "10:27–10:47 AM" },
-  { id: "r2-f2", round: 2, field: 2, homeId: 2, awayId: 5, time: "10:27–10:47 AM" },
-  { id: "r2-f3", round: 2, field: 3, homeId: 4, awayId: 6, time: "10:27–10:47 AM" },
-  { id: "r3-f1", round: 3, field: 1, homeId: 1, awayId: 5, time: "10:54–11:14 AM" },
-  { id: "r3-f2", round: 3, field: 2, homeId: 2, awayId: 4, time: "10:54–11:14 AM" },
-  { id: "r3-f3", round: 3, field: 3, homeId: 3, awayId: 6, time: "10:54–11:14 AM" },
+  { id: "r1-f1", round: 1, field: 1, homeId: 1, awayId: 2, time: "10:12–10:32 AM" },
+  { id: "r1-f2", round: 1, field: 2, homeId: 3, awayId: 4, time: "10:12–10:32 AM" },
+  { id: "r1-f3", round: 1, field: 3, homeId: 5, awayId: 6, time: "10:12–10:32 AM" },
+  { id: "r2-f1", round: 2, field: 1, homeId: 1, awayId: 3, time: "10:39–10:59 AM" },
+  { id: "r2-f2", round: 2, field: 2, homeId: 2, awayId: 5, time: "10:39–10:59 AM" },
+  { id: "r2-f3", round: 2, field: 3, homeId: 4, awayId: 6, time: "10:39–10:59 AM" },
+  { id: "r3-f1", round: 3, field: 1, homeId: 1, awayId: 5, time: "11:06–11:26 AM" },
+  { id: "r3-f2", round: 3, field: 2, homeId: 2, awayId: 4, time: "11:06–11:26 AM" },
+  { id: "r3-f3", round: 3, field: 3, homeId: 3, awayId: 6, time: "11:06–11:26 AM" },
 ];
 
 export const ROUNDS = [
   {
     id: "checkin",
     label: "Check-in",
-    time: "9:30–10:00 AM",
+    time: "9:30–10:12 AM",
     title: "Check-in, pinnies, warm-up",
     start: "09:30",
-    end: "10:00",
+    end: "10:12",
   },
-  { id: "r1", label: "Round 1", time: "10:00–10:20 AM", start: "10:00", end: "10:20", matches: ["r1-f1", "r1-f2", "r1-f3"] },
-  { id: "r2", label: "Round 2", time: "10:27–10:47 AM", start: "10:27", end: "10:47", matches: ["r2-f1", "r2-f2", "r2-f3"] },
-  { id: "r3", label: "Round 3", time: "10:54–11:14 AM", start: "10:54", end: "11:14", matches: ["r3-f1", "r3-f2", "r3-f3"] },
-  { id: "sf", label: "Semifinals", time: "11:21–11:41 AM", start: "11:21", end: "11:41" },
-  { id: "final", label: "Final", time: "11:51 AM–12:11 PM", start: "11:51", end: "12:11" },
+  { id: "r1", label: "Round 1", time: "10:12–10:32 AM", start: "10:12", end: "10:32", matches: ["r1-f1", "r1-f2", "r1-f3"] },
+  { id: "r2", label: "Round 2", time: "10:39–10:59 AM", start: "10:39", end: "10:59", matches: ["r2-f1", "r2-f2", "r2-f3"] },
+  { id: "r3", label: "Round 3", time: "11:06–11:26 AM", start: "11:06", end: "11:26", matches: ["r3-f1", "r3-f2", "r3-f3"] },
+  { id: "sf", label: "Semifinals", time: "11:33–11:53 AM", start: "11:33", end: "11:53" },
+  { id: "final", label: "Final", time: "12:03–12:23 PM", start: "12:03", end: "12:23" },
 ];
 
 export const TIMER_PRESETS = [

@@ -686,7 +686,7 @@ function renderPlayoffs() {
       <div class="bracket">
         ${renderPlayoffMatch({
           title: "Semifinal 1 · #1 vs #4",
-          time: "11:21–11:41 AM",
+          time: "11:33–11:53 AM",
           field: 1,
           matchId: "sf1",
           homeId: seeds.sf1[0],
@@ -696,7 +696,7 @@ function renderPlayoffs() {
         })}
         ${renderPlayoffMatch({
           title: "Semifinal 2 · #2 vs #3",
-          time: "11:21–11:41 AM",
+          time: "11:33–11:53 AM",
           field: 2,
           matchId: "sf2",
           homeId: seeds.sf2[0],
@@ -706,7 +706,7 @@ function renderPlayoffs() {
         })}
         ${renderPlayoffMatch({
           title: "Final · Winner SF1 vs Winner SF2",
-          time: "11:51 AM–12:11 PM",
+          time: "12:03–12:23 PM",
           field: 1,
           matchId: "final",
           homeId: finals.homeId,

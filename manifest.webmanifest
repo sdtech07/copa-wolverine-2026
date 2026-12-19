@@ -1,0 +1,9 @@
+{
+  "name": "Copa Wolverine 2026",
+  "short_name": "Copa Wolverine",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0A1F44",
+  "theme_color": "#0A1F44",
+  "description": "Belen Jesuit Soccer Alumni tournament field app"
+}

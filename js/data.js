@@ -108,7 +108,7 @@ export function teamById(id) {
 
 export function teamLabel(id) {
   const team = teamById(id);
-  return team ? team.name : "TBD";
+  return team ? `${team.name} (${team.years})` : "TBD";
 }
 
 export function normalizeYear(value) {

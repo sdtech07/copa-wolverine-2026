@@ -209,7 +209,7 @@ function startTimerLoop() {
 function teamOptions(selectedId) {
   return TEAMS.map(
     (team) =>
-      `<option value="${team.id}" ${Number(selectedId) === team.id ? "selected" : ""}>${escapeHtml(team.name)}</option>`,
+      `<option value="${team.id}" ${Number(selectedId) === team.id ? "selected" : ""}>${escapeHtml(team.name)} (${escapeHtml(team.years)})</option>`,
   ).join("");
 }
 
@@ -524,7 +524,7 @@ function renderStandings() {
               (row) => `
                 <article class="standing-card ${showPlayoffs && row.playoffs ? "qualify" : ""}">
                   <div class="standing-card-top">
-                    <strong>${row.rank}. ${escapeHtml(row.name)}</strong>
+                    <strong>${row.rank}. ${escapeHtml(row.name)} <span class="muted">(${escapeHtml(row.years)})</span></strong>
                     ${showPlayoffs && row.playoffs ? `<span class="playoff-badge">Playoffs</span>` : ""}
                     <span class="standing-ppg">${formatPpg(row)} PPG</span>
                   </div>
@@ -567,7 +567,7 @@ function renderStandings() {
                     <tr class="${showPlayoffs && row.playoffs ? "qualify" : ""}">
                       <td>${row.rank}</td>
                       <td class="team">
-                        ${escapeHtml(row.name)}
+                        ${escapeHtml(row.name)} <span class="muted">(${escapeHtml(row.years)})</span>
                         ${showPlayoffs && row.playoffs ? `<span class="playoff-badge">Playoffs</span>` : ""}
                       </td>
                       <td>${row.gp}</td>

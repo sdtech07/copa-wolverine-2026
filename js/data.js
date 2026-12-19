@@ -13,6 +13,7 @@ export const TEAMS = [
   { id: 3, name: "Team 3", years: "2012–2016", short: "T3" },
   { id: 4, name: "Team 4", years: "2015–2023", short: "T4" },
   { id: 5, name: "Team 5", years: "2023–2025", short: "T5" },
+  { id: 6, name: "Team 6", years: "Walk-ups", short: "T6" },
 ];
 
 export const POSITIONS = ["GK", "D", "M", "A"];
@@ -57,6 +58,14 @@ export const SEED_PLAYERS = [
   { id: "t5-andres-bertorelli", name: "Andres Bertorelli", year: "24", position: "M", teamId: 5 },
   { id: "t5-nicolas-lopez", name: "Nicolas Lopez", year: "25", position: "M", teamId: 5 },
   { id: "t5-martin-garriga", name: "Martin Garriga", year: "24", position: "A", teamId: 5 },
+
+  // Team 6 walk-ups: no class year or position on file.
+  { id: "t6-eduardo-poleo", name: "Eduardo Poleo", year: "", position: "", teamId: 6 },
+  { id: "t6-andre-toussaint", name: "Andre Toussaint", year: "", position: "", teamId: 6 },
+  { id: "t6-teo-waterhouse", name: "Teo Waterhouse", year: "", position: "", teamId: 6 },
+  { id: "t6-mateo-pereira", name: "Mateo Pereira", year: "", position: "", teamId: 6 },
+  { id: "t6-gaspar-fernandez", name: "Gaspar Fernandez", year: "", position: "", teamId: 6 },
+  { id: "t6-miguel-carillo", name: "Miguel Carillo", year: "", position: "", teamId: 6 },
 ];
 
 export const SEED_ATTENDEES = [
@@ -72,12 +81,13 @@ export const SEED_ATTENDEES = [
 export const GROUP_MATCHES = [
   { id: "r1-f1", round: 1, field: 1, homeId: 1, awayId: 2, time: "10:00–10:20 AM" },
   { id: "r1-f2", round: 1, field: 2, homeId: 3, awayId: 4, time: "10:00–10:20 AM" },
+  { id: "r1-f3", round: 1, field: 3, homeId: 5, awayId: 6, time: "10:00–10:20 AM" },
   { id: "r2-f1", round: 2, field: 1, homeId: 1, awayId: 3, time: "10:27–10:47 AM" },
-  { id: "r2-f2", round: 2, field: 2, homeId: 4, awayId: 5, time: "10:27–10:47 AM" },
+  { id: "r2-f2", round: 2, field: 2, homeId: 2, awayId: 5, time: "10:27–10:47 AM" },
+  { id: "r2-f3", round: 2, field: 3, homeId: 4, awayId: 6, time: "10:27–10:47 AM" },
   { id: "r3-f1", round: 3, field: 1, homeId: 1, awayId: 5, time: "10:54–11:14 AM" },
-  { id: "r3-f2", round: 3, field: 2, homeId: 2, awayId: 3, time: "10:54–11:14 AM" },
-  { id: "r4-f1", round: 4, field: 1, homeId: 2, awayId: 4, time: "11:21–11:41 AM" },
-  { id: "r4-f2", round: 4, field: 2, homeId: 3, awayId: 5, time: "11:21–11:41 AM" },
+  { id: "r3-f2", round: 3, field: 2, homeId: 2, awayId: 4, time: "10:54–11:14 AM" },
+  { id: "r3-f3", round: 3, field: 3, homeId: 3, awayId: 6, time: "10:54–11:14 AM" },
 ];
 
 export const ROUNDS = [
@@ -89,12 +99,11 @@ export const ROUNDS = [
     start: "09:30",
     end: "10:00",
   },
-  { id: "r1", label: "Round 1", time: "10:00–10:20 AM", resting: 5, start: "10:00", end: "10:20", matches: ["r1-f1", "r1-f2"] },
-  { id: "r2", label: "Round 2", time: "10:27–10:47 AM", resting: 2, start: "10:27", end: "10:47", matches: ["r2-f1", "r2-f2"] },
-  { id: "r3", label: "Round 3", time: "10:54–11:14 AM", resting: 4, start: "10:54", end: "11:14", matches: ["r3-f1", "r3-f2"] },
-  { id: "r4", label: "Round 4", time: "11:21–11:41 AM", resting: 1, start: "11:21", end: "11:41", matches: ["r4-f1", "r4-f2"] },
-  { id: "sf", label: "Semifinals", time: "11:48 AM–12:08 PM", start: "11:48", end: "12:08" },
-  { id: "final", label: "Final", time: "12:18–12:38 PM", start: "12:18", end: "12:38" },
+  { id: "r1", label: "Round 1", time: "10:00–10:20 AM", start: "10:00", end: "10:20", matches: ["r1-f1", "r1-f2", "r1-f3"] },
+  { id: "r2", label: "Round 2", time: "10:27–10:47 AM", start: "10:27", end: "10:47", matches: ["r2-f1", "r2-f2", "r2-f3"] },
+  { id: "r3", label: "Round 3", time: "10:54–11:14 AM", start: "10:54", end: "11:14", matches: ["r3-f1", "r3-f2", "r3-f3"] },
+  { id: "sf", label: "Semifinals", time: "11:21–11:41 AM", start: "11:21", end: "11:41" },
+  { id: "final", label: "Final", time: "11:51 AM–12:11 PM", start: "11:51", end: "12:11" },
 ];
 
 export const TIMER_PRESETS = [

@@ -66,14 +66,14 @@ const heading = (title, detail) => el("div", "section-heading", el("h2", "", tit
 const strip = (title, detail) => el("h3", "strip", title, el("small", "", detail));
 const note = text => el("p", "note", text);
 const progressText = ({ complete, total }) => `${complete} / ${total} group matches entered`;
-const rules = "GD is capped at +4 and −4 per game. A 7–1 win counts as +4 for the winner and −4 for the loser. Tiebreakers: PPG, capped GD, GF, then head-to-head. Top 4 advance to the semifinals. Team 3 plays 4 group games; the other teams play 3.";
+const rules = "GD is capped at +4 and −4 per game. A 7–1 win counts as +4 for the winner and −4 for the loser. Tiebreakers: PPG, capped GD, GF, then head-to-head. Top 4 advance to the semifinals. Every team plays 3 group games against 3 distinct opponents, with no byes.";
 
 function teams() {
   const cards = TEAMS.map(team => {
     const players = SEED_PLAYERS.filter(player => player.teamId === team.id);
     return el("article", "panel", strip(teamLabel(team.id), `${players.length} players`),
       ...players.map(player => el("div", "player",
-        el("span", "position", player.position), player.name, el("b", "", "'" + player.year))));
+        el("span", "position", player.position || ""), player.name, el("b", "", player.year ? "'" + player.year : ""))));
   });
   const injured = [
     { name: "Sebastian Duque", year: "11" },
@@ -115,7 +115,7 @@ function schedule({ scores, games, playoffs, progress }) {
       for (const match of GROUP_MATCHES.filter(m => round.matches.includes(m.id))) {
         block.append(fixture(match.field, teamLabel(match.homeId), teamLabel(match.awayId), scores[match.id]));
       }
-      block.append(note(`Resting · ${teamLabel(round.resting)}`));
+      if (round.resting) block.append(note(`Resting · ${teamLabel(round.resting)}`));
     }
     if (round.id === "sf" && !progress.done) block.append(note("Projected seeds"));
     for (const game of games.filter(g => g.round === round.id)) block.append(knockout(game, playoffs));
@@ -154,8 +154,8 @@ function format() {
     heading("Format", EVENT.subtitle),
     el("article", "panel", strip("Tournament day", "Miami time (ET)"), note(EVENT.details),
       ...ROUNDS.map(round => el("div", "timeline", round.label, el("b", "", round.time)))),
-    el("article", "panel", strip("Group stage", `${TEAMS.length} teams · 2 fields`),
-      note(`Games last ${minutes("game")} minutes with ${minutes("rest")}-minute breaks. One team rests each group round. The break before the final lasts ${minutes("final-rest")} minutes.`),
+    el("article", "panel", strip("Group stage", `${TEAMS.length} teams · 3 fields`),
+      note(`${TEAMS.length} teams on 3 fields play 3 group rounds of 3 games, so every team plays 3 group games against 3 distinct opponents, with no byes. Games last ${minutes("game")} minutes with ${minutes("rest")}-minute breaks. The break before the final lasts ${minutes("final-rest")} minutes.`),
       note("A win earns 3 points, a draw 1 point and a loss 0 points. Teams are ranked by points per game (PPG)."),
       note(rules)),
     el("article", "panel", strip("Playoffs", "Top 4"),

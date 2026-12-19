@@ -278,8 +278,8 @@ function renderPlayerRow(player) {
         <span>
           <span class="player-name">${escapeHtml(player.name)}</span>
           <span class="player-meta">
-            <span class="badge">'${escapeHtml(player.year)}</span>
-            <span class="badge">${escapeHtml(player.position)}</span>
+            ${player.year ? `<span class="badge">'${escapeHtml(player.year)}</span>` : ""}
+            ${player.position ? `<span class="badge">${escapeHtml(player.position)}</span>` : ""}
             ${note}
             ${walkUp}
           </span>
@@ -297,8 +297,8 @@ function renderCheckIn() {
   const visible = (player) =>
     !query ||
     player.name.toLowerCase().includes(query) ||
-    player.year.includes(query) ||
-    player.position.toLowerCase().includes(query);
+    String(player.year || "").includes(query) ||
+    String(player.position || "").toLowerCase().includes(query);
 
   return `
     <section class="panel" role="tabpanel">
@@ -486,7 +486,7 @@ function renderSchedule() {
               <div class="fields">
                 ${matches.map(renderGroupMatch).join("")}
               </div>
-              <p class="resting">Resting: ${escapeHtml(teamLabel(round.resting))}</p>
+              ${round.resting ? `<p class="resting">Resting: ${escapeHtml(teamLabel(round.resting))}</p>` : ""}
             </article>
           `;
         }
@@ -586,7 +586,7 @@ function renderStandings() {
             </tbody>
           </table>
         </div>
-        <p class="footnote">GD is capped at +4 and −4 per game. A 7–1 win counts as +4 for the winner and −4 for the loser. Tiebreakers: PPG, capped GD, GF, then head-to-head. Top 4 advance to the semifinals. Team 3 plays 4 group games; the other teams play 3.</p>
+        <p class="footnote">GD is capped at +4 and −4 per game. A 7–1 win counts as +4 for the winner and −4 for the loser. Tiebreakers: PPG, capped GD, GF, then head-to-head. Top 4 advance to the semifinals. Every team plays 3 group games against 3 distinct opponents, with no byes.</p>
       </article>
     </section>
   `;
@@ -686,7 +686,7 @@ function renderPlayoffs() {
       <div class="bracket">
         ${renderPlayoffMatch({
           title: "Semifinal 1 · #1 vs #4",
-          time: "11:48 AM–12:08 PM",
+          time: "11:21–11:41 AM",
           field: 1,
           matchId: "sf1",
           homeId: seeds.sf1[0],
@@ -696,7 +696,7 @@ function renderPlayoffs() {
         })}
         ${renderPlayoffMatch({
           title: "Semifinal 2 · #2 vs #3",
-          time: "11:48 AM–12:08 PM",
+          time: "11:21–11:41 AM",
           field: 2,
           matchId: "sf2",
           homeId: seeds.sf2[0],
@@ -706,7 +706,7 @@ function renderPlayoffs() {
         })}
         ${renderPlayoffMatch({
           title: "Final · Winner SF1 vs Winner SF2",
-          time: "12:18–12:38 PM",
+          time: "11:51 AM–12:11 PM",
           field: 1,
           matchId: "final",
           homeId: finals.homeId,

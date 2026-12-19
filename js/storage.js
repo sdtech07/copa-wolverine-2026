@@ -1,4 +1,4 @@
-import { STORAGE_KEY, STORAGE_VERSION, createDefaultState, emptyPlayoffScore } from "./data.js";
+import { GROUP_MATCHES, STORAGE_KEY, STORAGE_VERSION, createDefaultState, emptyPlayoffScore } from "./data.js";
 
 function isObject(value) {
   return Boolean(value) && typeof value === "object" && !Array.isArray(value);
@@ -60,6 +60,51 @@ function applyTeamSwapMigration(players) {
   return next;
 }
 
+const SIX_TEAMS_MIGRATION_KEY = "cw_mig_6teams_3fields";
+
+// Old 5-team matchups by match id, used to carry over a saved score only when the
+// same two teams still play under that id in the new 6-team, 3-field schedule.
+const OLD_MATCHUPS = {
+  "r1-f1": [1, 2],
+  "r1-f2": [3, 4],
+  "r2-f1": [1, 3],
+  "r2-f2": [4, 5],
+  "r3-f1": [1, 5],
+  "r3-f2": [2, 3],
+};
+
+// One-time: move saved state to the 6-team, 3-field schedule.
+// Players (checkedIn, teamId, walk-ups) and playoffs are untouched.
+// Group scores are kept only for match ids whose matchup is unchanged; ids that now
+// hold a different matchup (r2-f2, r3-f2) start empty, and removed round-4 ids are dropped.
+function applySixTeamsMigration(scores) {
+  try {
+    if (localStorage.getItem(SIX_TEAMS_MIGRATION_KEY)) return scores;
+    localStorage.setItem(SIX_TEAMS_MIGRATION_KEY, "1");
+  } catch {
+    return scores;
+  }
+  const fresh = createDefaultState().scores;
+  if (!isObject(scores)) return fresh;
+  for (const match of GROUP_MATCHES) {
+    const old = OLD_MATCHUPS[match.id];
+    const saved = scores[match.id];
+    if (old && isObject(saved) && old[0] === match.homeId && old[1] === match.awayId) {
+      fresh[match.id] = { ...fresh[match.id], ...saved };
+    }
+  }
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    const saved = raw ? JSON.parse(raw) : null;
+    if (isObject(saved)) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...saved, scores: fresh }));
+    }
+  } catch {
+    // Keep the in-memory migration even if saving fails.
+  }
+  return fresh;
+}
+
 export function loadState() {
   const defaults = createDefaultState();
   try {
@@ -79,7 +124,7 @@ export function loadState() {
       ...saved,
       players,
       attendees,
-      scores: { ...defaults.scores, ...(isObject(saved.scores) ? saved.scores : {}) },
+      scores: applySixTeamsMigration({ ...defaults.scores, ...(isObject(saved.scores) ? saved.scores : {}) }),
       playoffs: {
         frozenSeeds: saved.playoffs?.frozenSeeds || null,
         sf1: mergePlayoff(saved.playoffs?.sf1),

@@ -926,3 +926,6 @@ table.standings {
     grid-template-columns: minmax(0, 1fr) 110px;
   }
 }
+
+.team-card.t6 { border-top-color: #6d28d9; }
+@media (min-width: 1000px) { .fields { grid-template-columns: repeat(3, 1fr); } }
